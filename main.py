@@ -30,6 +30,10 @@ RECIPE = (
 
 
 def main() -> None:
+    # The gate refuses anything outside 1-1000 characters, so fail loudly
+    # here instead of shipping an entry the scorer would list as invalid.
+    if not 1 <= len(RECIPE) <= 1000:
+        raise SystemExit(f"recipe is {len(RECIPE)} characters, outside the 1-1000 gate")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
